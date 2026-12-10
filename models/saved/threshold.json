@@ -1,0 +1,78 @@
+{
+  "selected_name": "p99",
+  "selected_method": "99th percentile of normal validation MSE",
+  "threshold": 5.295384302139271,
+  "val_normal_flag_rate": 0.010006506867383008,
+  "val_normal_stats": {
+    "count": 56863.0,
+    "mean": 0.7722678738700504,
+    "std": 6.000937554049256,
+    "median": 0.43652379512786865,
+    "mad": 0.18383461236953735,
+    "min": 0.07367158681154251,
+    "p90": 1.0602917909622196,
+    "p95": 1.5362813353538496,
+    "p97_5": 2.570555150508873,
+    "p99": 5.295384302139271,
+    "p99_5": 9.19188817977922,
+    "max": 1103.461669921875
+  },
+  "candidates": [
+    {
+      "name": "p95",
+      "method": "95th percentile of normal validation MSE",
+      "value": 1.5362813353538496,
+      "val_normal_flag_rate": 0.050014948208852855,
+      "val_normal_flagged_count": 2844,
+      "val_normal_total": 56863
+    },
+    {
+      "name": "p97.5",
+      "method": "97.5th percentile of normal validation MSE",
+      "value": 2.570555150508873,
+      "val_normal_flag_rate": 0.025007474104426428,
+      "val_normal_flagged_count": 1422,
+      "val_normal_total": 56863
+    },
+    {
+      "name": "p99",
+      "method": "99th percentile of normal validation MSE",
+      "value": 5.295384302139271,
+      "val_normal_flag_rate": 0.010006506867383008,
+      "val_normal_flagged_count": 569,
+      "val_normal_total": 56863
+    },
+    {
+      "name": "p99.5",
+      "method": "99.5th percentile of normal validation MSE",
+      "value": 9.19188817977922,
+      "val_normal_flag_rate": 0.005012046497722597,
+      "val_normal_flagged_count": 285,
+      "val_normal_total": 56863
+    },
+    {
+      "name": "mean+2std",
+      "method": "Mean + 2*Std of normal validation MSE",
+      "value": 12.774142981968563,
+      "val_normal_flag_rate": 0.0033413643318150645,
+      "val_normal_flagged_count": 190,
+      "val_normal_total": 56863
+    },
+    {
+      "name": "mean+3std",
+      "method": "Mean + 3*Std of normal validation MSE",
+      "value": 18.775080536017818,
+      "val_normal_flag_rate": 0.0022510243919596222,
+      "val_normal_flagged_count": 128,
+      "val_normal_total": 56863
+    },
+    {
+      "name": "median+3mad",
+      "method": "Median + 3*(1.4826*MAD) of normal validation MSE",
+      "value": 1.2541833840250969,
+      "val_normal_flag_rate": 0.07273622566519529,
+      "val_normal_flagged_count": 4136,
+      "val_normal_total": 56863
+    }
+  ]
+}
