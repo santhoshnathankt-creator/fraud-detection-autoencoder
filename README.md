@@ -1,5 +1,9 @@
 # Fraud Detection Using Autoencoders
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://fraud-detection-autoencoder-bsag7pblwnrscxxazs9yin.streamlit.app/)
+
+**Live Interactive Dashboard:** https://fraud-detection-autoencoder-bsag7pblwnrscxxazs9yin.streamlit.app/
+
 An end-to-end, leakage-safe **unsupervised anomaly detection** system for credit card fraud detection built with **PyTorch**, **scikit-learn**, and **Streamlit**. The autoencoder is trained exclusively on normal transactions (`Class = 0`), calibrates its anomaly threshold solely on normal validation reconstruction errors, benchmarks against **Isolation Forest** and **One-Class SVM**, and provides an interactive dashboard with feature-level reconstruction error explanations.
 
 > **Scope Note:** This is an academic decision-support prototype that flags anomalous transactions for analyst review. It is not intended to automatically block transactions in production.
@@ -91,17 +95,20 @@ Evaluates the trained Autoencoder alongside **Isolation Forest** and **One-Class
 python -m src.model_comparison
 ```
 
-### 3. Launch the Streamlit Dashboard
+### 3. Open or Launch the Streamlit Dashboard
+
+- **Live Deployed App:** https://fraud-detection-autoencoder-bsag7pblwnrscxxazs9yin.streamlit.app/
+- **Run Locally:**
 
 ```bash
 streamlit run app/app.py
 ```
 
 Dashboard capabilities:
-- Load the preloaded held-out test sample (`data/processed/sample_test.csv`) or upload any validated transaction CSV (with or without `Class` labels).
-- Adjust threshold presets (`p95`, `p97.5`, `p99`, `p99.5`, `mean+2std`, `mean+3std`) or enter a custom numeric threshold.
-- Inspect log-scaled reconstruction error distributions, flagged transaction queues, CSV export, and per-transaction top contributing features.
-- View held-out evaluation metrics (Precision, Recall, F1, ROC-AUC, PR-AUC, confusion matrix) automatically whenever `Class` labels are present.
+- **Mode A (Manual Transaction Analysis) & Mode B (Sample Transaction Testing):** Enter a transaction amount with a real held-out profile or custom CSV, or select real held-out normal and anomalous samples and run the trained Autoencoder.
+- **Batch Scan & Outcomes:** Load the preloaded held-out test sample (`data/processed/sample_test.csv`) or upload any validated transaction CSV (`data/processed/kaggle_demo_labeled.csv`, `kaggle_demo_unlabeled.csv`, `kaggle_demo_mini_20.csv`).
+- **Alert Sensitivity & Themes:** Switch between sensitivity modes (`Catch More Frauds`, `Balanced (Recommended)`, `Fewer False Alarms`, `Custom`) and color themes (`Amber Terminal`, `Emerald Vault`, `Editorial Warm Stone`).
+- **Explainability & Triage:** Inspect the anomaly score gauge, actual vs. expected reconstruction comparison, clickable flagged alert queue with CSV export, and 3-model benchmark.
 
 ### 4. Run Automated Tests
 
